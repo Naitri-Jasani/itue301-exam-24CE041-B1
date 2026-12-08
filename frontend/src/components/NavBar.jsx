@@ -12,14 +12,25 @@ function NavBar() {
 
   return (
     <nav className="navbar">
-      <Link to={token ? (role === 'doctor' ? '/doctor' : '/my-appointments') : '/'} className="nav-brand">
-        MediSlot
+      <Link
+        to={token ? (role === 'doctor' ? '/doctor' : '/my-appointments') : '/'}
+        className="nav-brand"
+      >
+        <span className="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+          </svg>
+        </span>
+        <span className="brand-text">
+          <span className="brand-title">MediSlot Clinic</span>
+          <span className="brand-sub">Multi-Speciality Healthcare</span>
+        </span>
       </Link>
 
       <div className="nav-links">
         {!token && (
           <Link to="/" className="nav-link">
-            Login
+            Portal Login
           </Link>
         )}
 

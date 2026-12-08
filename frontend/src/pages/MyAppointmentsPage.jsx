@@ -90,10 +90,35 @@ function MyAppointmentsPage() {
       (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
   );
 
+  const bookedCount = appointments.filter((a) => a.status === 'booked').length;
+  const completedCount = appointments.filter((a) => a.status === 'completed').length;
+  const cancelledCount = appointments.filter((a) => a.status === 'cancelled').length;
+
   return (
     <div>
       <h1>My Appointments</h1>
-      <p className="subtitle">Track your bookings and filter by status or visit type</p>
+      <p className="subtitle">Track your clinic visits and filter by status or visit type</p>
+
+      {!loading && !error && (
+        <div className="stats-strip">
+          <div className="stat-card">
+            <div className="stat-value">{appointments.length}</div>
+            <div className="stat-label">Total Appointments</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-value">{bookedCount}</div>
+            <div className="stat-label">Upcoming (Booked)</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-value">{completedCount}</div>
+            <div className="stat-label">Completed</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-value">{cancelledCount}</div>
+            <div className="stat-label">Cancelled</div>
+          </div>
+        </div>
+      )}
 
       <div className="card filters-bar">
         <div className="form-group" style={{ marginBottom: 0 }}>

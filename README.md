@@ -108,6 +108,7 @@ Frontend runs on `http://localhost:5173`.
 | `POST` | `/api/v1/auth/register` | Public | Register a patient (`bcrypt` hash, role forced to `patient`) |
 | `POST` | `/api/v1/auth/login` | Public | Verify password, issue JWT (`id`, `role`, expiry `1h`) |
 | `GET` | `/api/v1/doctors` | Public | List doctors with fees (cached via `node-cache`) |
+| `POST` | `/api/v1/doctors/register` | Public | Onboard a new doctor (`User` role `doctor` + `Doctor` profile) and invalidate cache |
 | `PATCH` | `/api/v1/doctors/:id` | Doctor | Toggle `isAvailable` and invalidate doctor cache |
 | `POST` | `/api/v1/appointments` | Patient | Validate input, check clash, compute fee, book & emit event |
 | `GET` | `/api/v1/appointments/my` | Patient | List logged-in patient's appointments sorted newest first |
@@ -127,9 +128,9 @@ The API models domain entities as clean resource URIs (`/api/v1/doctors`, `/api/
 | Build State | Main JS Bundle (`dist/assets/index-*.js`) | Gzip Size | Separate `DoctorPanel` Chunk |
 | :--- | :--- | :--- | :--- |
 | **Before lazy loading** (static import) | `272.81 kB` (`index-Co2VXyDK.js`) | `85.86 kB` | None (bundled into main chunk) |
-| **After lazy loading** (`React.lazy` + `Suspense`) | `273.34 kB` (`index-BM_Vsvu8.js`) | `86.33 kB` | `1.51 kB` (`DoctorPanel-CEw4e2hx.js`, gzip `0.80 kB`) |
+| **After lazy loading** (`React.lazy` + `Suspense`) | `279.03 kB` (`index-CPJcl2bg.js`) | `87.65 kB` | `3.41 kB` (`DoctorPanel-CwPjEy10.js`, gzip `1.35 kB`) |
 
-*Note: `DoctorPanel` was split out into its own on-demand chunk (`1.51 kB`), downloaded only when `/doctor` is visited; the main bundle includes Vite's lightweight dynamic modulepreload helper (~1.2 kB).*
+*Note: `DoctorPanel` is split out into its own on-demand chunk (`3.41 kB`), downloaded only when `/doctor` is visited.*
 
 ---
 
