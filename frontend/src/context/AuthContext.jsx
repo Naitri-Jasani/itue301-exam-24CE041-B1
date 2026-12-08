@@ -1,0 +1,63 @@
+import { createContext, useContext, useState } from 'react';
+
+const AuthContext = createContext(null);
+
+const STORAGE_KEY = 'medislot_auth';
+
+const getInitialAuth = () => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return {
+        user: parsed.user || null,
+        token: parsed.token || null,
+        role: parsed.role || parsed.user?.role || null,
+      };
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return { user: null, token: null, role: null };
+};
+
+export function AuthProvider({ children }) {
+  const [auth, setAuth] = useState(getInitialAuth);
+
+  const login = (user, token) => {
+    const nextAuth = {
+      user,
+      token,
+      role: user?.role || null,
+    };
+    setAuth(nextAuth);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextAuth));
+  };
+
+  const logout = () => {
+    setAuth({ user: null, token: null, role: null });
+    localStorage.removeItem(STORAGE_KEY);
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user: auth.user,
+        token: auth.token,
+        role: auth.role,
+        login,
+        logout,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+}
